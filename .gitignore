@@ -1,0 +1,21 @@
+## Deps
+node_modules
+
+## Private
+.env
+
+## That one annoying file
+.DS_Store
+
+## Generated
+cache
+/contracts
+artifacts
+logs.txt
+logs
+docs
+mem-cache
+diag/out
+dist
+*.test.yaml
+chains.json
