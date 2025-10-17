@@ -2,13 +2,29 @@
     "name": "albion-pyth-deploy",
     "version": "1.0.0",
     "main": "index.js",
+    "bin": {
+        "albion-deploy": "./dist/cli.js"
+    },
     "scripts": {
         "start": "ts-node src/index.ts",
-        "build": "tsc"
+        "build": "tsc",
+        "dev": "ts-node src/cli.ts",
+        "cli": "ts-node src/cli.ts"
     },
     "dependencies": {
+        "@pythnetwork/hermes-client": "^2.0.0",
+        "@rainlanguage/orderbook": "=0.0.1-alpha.140",
+        "@safe-global/api-kit": "^4.0.0",
+        "@safe-global/protocol-kit": "^6.1.1",
+        "@safe-global/safe-core-sdk": "^3.0.0",
         "axios": "^1.7.7",
+        "chalk": "^4.1.2",
+        "commander": "^11.1.0",
+        "dotenv": "^16.4.5",
+        "ethers": "^6.10.0",
         "ts-node": "^10.9.1",
-        "typescript": "^5.0.4"
+        "typescript": "^5.0.4",
+        "viem": "^2.0.0",
+        "yaml": "^2.8.1"
     }
 }

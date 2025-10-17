@@ -1,0 +1,52 @@
+remove:
+    - '0x208d7355f442458c001521e90ec3be267eef3be6b5d1857b7f78dc3401fa5e60'
+    - '0x6464569063cc239bcee2be32e20eb1b54c789be7de4d6696def398b63081a747'
+    
+vaults:
+  usdc-vault: '0xa1df03b32f89ab5f0842eb7f7cc028b47e235135ea079a38ecdac4f4ff6edb49'
+  stox-vault: '0xc7215e05a1b99c061eb83267da1a3f12d5850c461eb62105fe12994d21dbd4bf'
+
+tokens:
+    iau:
+      address: '0xd0a90b7c9ae5facbe09ca4c576a3795eda53b397'
+      symbol: IAU
+      decimals: 18
+      pyth-feed: '0xf703fbded84f7da4bd9ff4661b5d1ffefa8a9c90b7fa12f247edc8251efac914'
+      pyth-pair: '0x914571756974792e55532e4941552f5553440000000000000000000000000000'
+    usdc:
+      address: '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913'
+      symbol: USDC
+      decimals: 6
+
+pyth-acutions:
+  buy:
+    IAU:
+      time-per-amount-epoch: 86400
+      amount-per-epoch: 50000.0
+      max-trade-amount: 100.0
+      min-trade-amount: 5.0
+      time-per-trade-epoch: 300
+      next-trade-multiplier: 1.0005
+      select-tokens:
+        output:
+          token: usdc
+          vault: usdc-vault
+        input:
+          token: iau
+          vault: stox-vault
+  sell:
+    IAU:
+      time-per-amount-epoch: 86400
+      amount-per-epoch: 50000.0
+      max-trade-amount: 200.0
+      min-trade-amount: 10.0
+      time-per-trade-epoch: 300
+      next-trade-multiplier: 1.0005
+      select-tokens:
+        output:
+          token: iau
+          vault: stox-vault
+        input:
+          token: usdc
+          vault: usdc-vault
+
